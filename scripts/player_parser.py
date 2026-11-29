@@ -1,10 +1,5 @@
 # Import libraries
-import argparse
-import re
-import sys
 import time
-from pathlib import Path
-
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
