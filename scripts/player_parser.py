@@ -233,9 +233,8 @@ def parse_player(soup, hof):
                 keyword="MVP", exclude=MVP_EXCLUSIONS,
             )
         ),
-        "chips": award_count(
-            award_finder(soup, "a", has_class=False, has_data_tip=False, keyword="NBA Champ")
-        ),
+        "chips": sum(award_count(award_finder(soup, 'a', has_class=False, has_data_tip=False, keyword=champ))
+                for champ in ('NBA Champ', 'ABA Champ', 'BAA Champ')),
         "roy": 1 if award_finder(
             soup, "li", has_class=False, has_data_tip=True, keyword="ROY"
         ) is not None else 0,
