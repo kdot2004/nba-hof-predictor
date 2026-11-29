@@ -239,3 +239,55 @@ def parse_player(soup, hof):
         ),
         "hof": hof,
     }
+    
+def scrape_players(url_file, hof):
+    """
+    Scrape Basketball Reference player profiles from a URL text file.
+
+    Parameters
+    ----------
+    url_file : str or Path
+        Path to a text file containing one player URL per line.
+        Blank lines and comments beginning with ``#`` are ignored.
+    hof : int
+        Hall of Fame label to assign to each player in the file.
+        Use ``1`` for HOF players and ``0`` for non-HOF players.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per successfully scraped player. Returns an empty
+        DataFrame if no players were scraped successfully.
+
+    Notes
+    -----
+    Individual request or parsing errors are printed. If the site
+    returns HTTP 429, the function stops and returns the rows
+    collected so far.
+    """
+    players = []
+
+    with open(url_file, encoding="utf-8") as urls:
+        for line in urls:
+            url = line.split("#")[0].strip().strip('"')
+
+            if not url:
+                continue
+
+            try:
+                response = requests.get(url, headers=HEADERS, timeout=20)
+
+                if response.status_code == 429:
+                    print(f"Rate limited at {url}. Stopping this run.")
+                    break
+
+                response.raise_for_status()
+                soup = BeautifulSoup(response.content, "html.parser")
+                players.append(parse_player(soup, hof=hof))
+
+            except Exception as error:
+                print(f"Error scraping {url}: {error}")
+
+            time.sleep(5)
+
+    return pd.DataFrame(players)
