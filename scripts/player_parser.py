@@ -3,7 +3,7 @@ import time
 import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-
+from tqdm.auto import tqdm
 
 # Initialize global variables
 
@@ -274,16 +274,18 @@ def scrape_players(url_file, hof):
     collected so far.
     """
     players = []
+    player_urls = []
 
     with open(url_file, encoding="utf-8") as urls:
         for line in urls:
             url = line.split("#")[0].strip().strip('"')
-
-            if not url:
-                continue
-
+            if url:
+                player_urls.append(url)
+            
+    with requests.Session() as session:
+        for url in tqdm(player_urls, desc='Scraping Players', unit='Player'):
             try:
-                response = requests.get(url, headers=HEADERS, timeout=20)
+                response = session.get(url, headers=HEADERS, timeout=20)
 
                 if response.status_code == 429:
                     print(f"Rate limited at {url}. Stopping this run.")
@@ -295,7 +297,6 @@ def scrape_players(url_file, hof):
 
             except Exception as error:
                 print(f"Error scraping {url}: {error}")
-
-            time.sleep(5)
-
+            
+            time.sleep(4)
     return pd.DataFrame(players)
