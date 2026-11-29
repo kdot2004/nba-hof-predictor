@@ -12,8 +12,6 @@ from bs4 import BeautifulSoup
 
 # Initialize global variables
 
-# Initialize global variables
-
 # Headers for requests
 HEADERS = {
     "User-Agent": (
