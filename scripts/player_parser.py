@@ -248,10 +248,10 @@ def scrape_players(url_file, hof):
     ----------
     url_file : str or Path
         Path to a text file containing one player URL per line.
-        Blank lines and comments beginning with ``#`` are ignored.
+        Blank lines and comments beginning with "#" are ignored.
     hof : int
         Hall of Fame label to assign to each player in the file.
-        Use ``1`` for HOF players and ``0`` for non-HOF players.
+        Use 1 for HOF players and 0 for non-HOF players.
 
     Returns
     -------
