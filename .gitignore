@@ -4,7 +4,6 @@ __pycache__/
 .env
 .cache/
 data/test.ipynb
-assets/
 assets/web_scraping_results
 apps/player_parser.py
 tests.ipynb
