@@ -33,9 +33,9 @@ This project builds a labeled dataset from Basketball Reference, compares classi
 ---
 
 ## 📸 Demo
+
 ![Streamlit demo showing a player URL, prediction, and career stats](assets/app_demo.gif)
 👉 [Watch the walkthrough on YouTube](https://youtu.be/toMgvhT_Wgg)
-
 
 ---
 
