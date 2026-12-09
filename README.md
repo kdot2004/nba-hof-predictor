@@ -96,20 +96,21 @@ nba-hof-predictor/
 │   ├── app.py
 │   └── player_parser.py
 ├── assets/
-│   ├── hof_players.csv
-│   ├── hof_urls.txt
-│   ├── non_hof_players.csv
-│   └── non_hof_urls.txt
-├── data/
 │   ├── app_demo.gif
 │   ├── baseline_logreg_cm.png
 │   ├── baseline_rf.png
 │   ├── baseline_rf_cm.png
 │   └── web_scraping_results.png
+├── data/
+│   ├── hof_players.csv
+│   ├── hof_urls.txt
+│   ├── non_hof_players.csv
+│   └── non_hof_urls.txt
 ├── models/
 │   ├── minmax_scaler.joblib
 │   └── random_forest_hof.joblib
 ├── notebooks/
+│   ├── EDA.ipynb
 │   └── experimentation.ipynb
 ├── scripts/
 │   ├── player_parser.py
