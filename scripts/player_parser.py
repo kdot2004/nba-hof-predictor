@@ -56,37 +56,6 @@ def position_finder(soup):
 
     return None
 
-# Find player career length
-def career_len_finder(soup):
-    """
-    Extract the player's career length in years.
-
-    Parameters
-    ----------
-    soup : BeautifulSoup
-        Parsed HTML for a Basketball Reference player page.
-
-    Returns
-    -------
-    int or None
-        Number of years listed after the ``Experience:`` label, or after
-        ``Career Length`` if the experience label is absent. Returns
-        ``None`` if the selected label or its year count is missing.
-    """
-    label = (
-        award_finder(soup, "strong", False, False, "Experience:")
-        or award_finder(soup, "strong", False, False, "Career Length")
-    )
-
-    if label is None or label.next_sibling is None:
-        return None
-
-    words = str(label.next_sibling).strip().lstrip(":").split()
-    if words and words[0].isdigit():
-        return int(words[0])
-
-    return None
-
 # Get stats such as games played, ppg, rpg, apg, etc
 def stat_finder(soup, word):
     """
@@ -183,6 +152,37 @@ def award_count(award):
             return int(number)
 
     return 1
+
+# Find player career length
+def career_len_finder(soup):
+    """
+    Extract the player's career length in years.
+
+    Parameters
+    ----------
+    soup : BeautifulSoup
+        Parsed HTML for a Basketball Reference player page.
+
+    Returns
+    -------
+    int or None
+        Number of years listed after the ``Experience:`` label, or after
+        ``Career Length`` if the experience label is absent. Returns
+        ``None`` if the selected label or its year count is missing.
+    """
+    label = (
+        award_finder(soup, "strong", False, False, "Experience:")
+        or award_finder(soup, "strong", False, False, "Career Length")
+    )
+
+    if label is None or label.next_sibling is None:
+        return None
+
+    words = str(label.next_sibling).strip().lstrip(":").split()
+    if words and words[0].isdigit():
+        return int(words[0])
+
+    return None
 
 # Define function for returning 1 row of player data
 def parse_player(soup, hof):
